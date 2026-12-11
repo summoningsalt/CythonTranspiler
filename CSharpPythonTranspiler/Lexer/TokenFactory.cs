@@ -89,6 +89,7 @@ public static class TokenFactory
         [@"^=="] = (s, l, c) => new EqualsEqualsToken(s, l, c),
         [@"^!="] = (s, l, c) => new NotEqualToken(s, l, c),
         [@"^="] = (s, l, c) => new EqualsToken(s, l, c),
+        [@"^=>"] = (s, l, c) => new ArrowToken(s, l, c),
         // equality operators
         [@"^>="] = (s, l, c) => new GreaterThanOrEqualToken(s, l, c),
         [@"^>"] = (s, l, c) => new GreaterThanToken(s, l, c),
@@ -166,6 +167,7 @@ public static class TokenFactory
     internal record ColonToken(string Value, int Line, int Column) : IToken;
     
     internal record EqualsToken(string Value, int Line, int Column) : IToken;
+    internal record ArrowToken(string Value, int Line, int Column) : IToken;
     internal record EqualsEqualsToken(string Value, int Line, int Column) : IToken;
     internal record GreaterThanOrEqualToken(string Value, int Line, int Column) : IToken;
     internal record GreaterThanToken(string Value, int Line, int Column) : IToken;
