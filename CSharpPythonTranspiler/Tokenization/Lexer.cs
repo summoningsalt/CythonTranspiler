@@ -1,6 +1,4 @@
-using System.Runtime.InteropServices;
-
-namespace CSharpPythonTranspiler.Lexer;
+namespace CSharpPythonTranspiler.Tokenization;
 
 public static class Lexer
 {

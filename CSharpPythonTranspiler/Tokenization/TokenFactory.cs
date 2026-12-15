@@ -6,7 +6,7 @@
 
 using System.Text.RegularExpressions;
 
-namespace CSharpPythonTranspiler.Lexer;
+namespace CSharpPythonTranspiler.Tokenization;
 
 public static class TokenFactory
 {
@@ -19,7 +19,7 @@ public static class TokenFactory
 
     internal static IToken MakeToken(ReadOnlySpan<char> source, int row, int column)
     {
-        foreach(var pattern in ITokenPatternMap)
+        foreach(var pattern in TokenPatternMap)
         {
             Regex regex = new(pattern.Key, RegexOptions.Compiled);
             Regex.ValueMatchEnumerator enumerator = regex.EnumerateMatches(source);
@@ -34,7 +34,7 @@ public static class TokenFactory
     }
     
     // order matters in the dictionary, higher entries are higher in precedence
-    private static readonly Dictionary<string, Func<string, int, int, IToken>> ITokenPatternMap = new()
+    private static readonly Dictionary<string, Func<string, int, int, IToken>> TokenPatternMap = new()
     {
         [@"^[\n\r]+"] = (s, l, c) => new NewLine(s, l, c),
         [@"^[\s]+"] = (s, l, c) => new Whitespace(s, l, c),
@@ -89,6 +89,10 @@ public static class TokenFactory
         [@"^=="] = (s, l, c) => new EqualsEqualsToken(s, l, c),
         [@"^!="] = (s, l, c) => new NotEqualToken(s, l, c),
         [@"^="] = (s, l, c) => new EqualsToken(s, l, c),
+        [@"^\+="] = (s, l, c) => new PlusEqualsToken(s, l, c),
+        [@"^-="] = (s, l, c) => new MinusEqualsToken(s, l, c),
+        [@"^\*="] = (s, l, c) => new MultiplyEqualsToken(s, l, c),
+        [@"^/="] = (s, l, c) => new DivideEqualsToken(s, l, c),
         [@"^=>"] = (s, l, c) => new ArrowToken(s, l, c),
         // equality operators
         [@"^>="] = (s, l, c) => new GreaterThanOrEqualToken(s, l, c),
@@ -167,6 +171,10 @@ public static class TokenFactory
     internal record ColonToken(string Value, int Line, int Column) : IToken;
     
     internal record EqualsToken(string Value, int Line, int Column) : IToken;
+    internal record PlusEqualsToken(string Value, int Line, int Column) : IToken;
+    internal record MinusEqualsToken(string Value, int Line, int Column) : IToken;
+    internal record MultiplyEqualsToken(string Value, int Line, int Column) : IToken;
+    internal record DivideEqualsToken(string Value, int Line, int Column) : IToken;
     internal record ArrowToken(string Value, int Line, int Column) : IToken;
     internal record EqualsEqualsToken(string Value, int Line, int Column) : IToken;
     internal record GreaterThanOrEqualToken(string Value, int Line, int Column) : IToken;
