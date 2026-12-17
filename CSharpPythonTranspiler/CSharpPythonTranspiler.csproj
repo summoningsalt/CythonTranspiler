@@ -8,11 +8,11 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <Folder Include="ASTGeneration\TreeNodes\" />
+      <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.13.0" />
     </ItemGroup>
 
     <ItemGroup>
-      <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.13.0" />
+      <Folder Include="SemanticAnalysis\" />
     </ItemGroup>
 
 </Project>

@@ -201,5 +201,6 @@ public static class TokenFactory
     internal record IdentifierToken(string Value, int Line, int Column) : IToken;
     
     internal record ErrorToken(string Value, int Line, int Column) : IToken;
+    internal record EndOfFileToken(string Value, int Line, int Column) : IToken;
     
 }

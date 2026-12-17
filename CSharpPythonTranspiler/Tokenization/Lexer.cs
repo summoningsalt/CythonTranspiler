@@ -28,6 +28,8 @@ public static class Lexer
             column += token.Value.Length;
         }
         
+        tokens.Add(new TokenFactory.EndOfFileToken("End Of File", line, column));
+        
         return tokens;
     }
 }
